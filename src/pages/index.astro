@@ -3,15 +3,18 @@ import { Image, getImage } from 'astro:assets';
 import PhotoStory from '../components/PhotoStory.astro';
 import LinkIcon from '../components/LinkIcon.astro';
 import { photo, food, sweets, drinks, heroSlides, instagram, mapUrl } from '../data/roost';
+import { siteUrl, siteName, pageTitle, pageDescription } from '../data/site.mjs';
+import { createStructuredData } from '../data/seo';
 import '../styles/roost.css';
-const ogImage = await getImage({ src: photo('143823'), width: 750, format: 'jpeg' });
-const structuredData = {
-  '@context': 'https://schema.org', '@type': 'CafeOrCoffeeShop', name: 'cafe Roost',
-  alternateName: 'カフェ ルースト', telephone: '+81-90-7914-7940',
-  address: { '@type': 'PostalAddress', postalCode: '220-0042', addressRegion: '神奈川県', addressLocality: '横浜市西区', streetAddress: '戸部町4丁目151-5', addressCountry: 'JP' },
-  sameAs: [instagram], smokingAllowed: false,
-  description: '横浜・戸部町の、カスタマイズできる蕎麦粉のガレットと手作りスイーツが楽しめるカフェ。',
-};
+const [ogImage, exteriorImage, interiorImage] = await Promise.all([
+  getImage({ src: photo('143823'), width: 1200, height: 630, fit: 'cover', position: 'center', format: 'jpeg', quality: 90 }),
+  getImage({ src: photo('143755'), width: 784, format: 'jpeg', quality: 85 }),
+  getImage({ src: photo('143801'), width: 750, format: 'jpeg', quality: 85 }),
+]);
+const canonicalUrl = new URL('/', siteUrl).href;
+const ogImageUrl = new URL(ogImage.src, siteUrl).href;
+const ogImageAlt = '横浜・戸部町のカフェ cafe Roostの、具材をのせた蕎麦粉のガレット';
+const structuredData = createStructuredData([ogImageUrl, new URL(exteriorImage.src, siteUrl).href, new URL(interiorImage.src, siteUrl).href]);
 ---
 <!doctype html>
 <html lang="ja">
@@ -19,19 +22,33 @@ const structuredData = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#243c32" />
-    <title>cafe Roost｜横浜・戸部町の小さな止まり木</title>
-    <meta name="description" content="横浜・戸部町のcafe Roost（カフェ ルースト）。カスタマイズできる蕎麦粉のガレット、手作りスイーツ、コーヒーやワインを、お好きな時間に。鳥のインテリアに囲まれた14席のカフェです。" />
-    <meta property="og:title" content="cafe Roost｜横浜・戸部町の小さな止まり木" />
-    <meta property="og:description" content="好きなひと皿で、羽を休める。ガレットと手作りスイーツ、コーヒーもワインも、お好きな時間に。" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="sitemap" type="application/xml" href={new URL('sitemap.xml', siteUrl).href} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={siteName} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ja_JP" />
-    <meta property="og:image" content={Astro.site ? new URL(ogImage.src, Astro.site).href : ogImage.src} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:secure_url" content={ogImageUrl} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;600&family=Noto+Sans+JP:wght@400;450;500&display=swap" rel="stylesheet" />
-    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
   </head>
   <body>
     <a class="skip-link" href="#about">本文へスキップ</a>
@@ -46,7 +63,7 @@ const structuredData = {
           <div class="hero__shade"></div>
         </div>
         <a class="hero__brand" href="#home" aria-label="cafe Roost ホーム"><span class="wordmark">cafe Roost</span><span class="hero__place">YOKOHAMA, TOBE</span></a>
-        <div class="hero__copy"><p class="eyebrow hero__eyebrow">A LITTLE PLACE TO REST YOUR WINGS</p><h1><span class="line-mask"><span>好きなひと皿で、</span></span><span class="line-mask"><span>羽を休める。</span></span></h1><p class="hero__sub">ガレットと、手作りスイーツと。</p></div>
+        <div class="hero__copy"><p class="eyebrow hero__eyebrow">A LITTLE PLACE TO REST YOUR WINGS</p><h1 aria-label="cafe Roost 好きなひと皿で、羽を休める。"><span class="line-mask"><span>好きなひと皿で、</span></span><span class="line-mask"><span>羽を休める。</span></span></h1><p class="hero__sub">横浜・戸部町のカフェ。ガレットと、手作りスイーツと。</p></div>
         <a class="hero__explore" href="#about">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a>
         <div class="hero__bottom"><p>横浜・戸部町の、小さな止まり木。</p><div class="slideshow-controls" aria-label="ヒーロー写真の切替" hidden data-slideshow-controls><div class="slide-dots">{heroSlides.map((slide, index) => <button type="button" data-slide-select={index} aria-label={`${slide.label}の写真を表示`} aria-pressed={index === 0}><span></span></button>)}</div><span class="slide-count" aria-hidden="true"><span data-slide-count>01</span> / 03</span><button class="slideshow-pause" type="button" data-slide-pause aria-label="写真の自動切替を停止" aria-pressed="false">PAUSE <span aria-hidden="true">Ⅱ</span></button></div></div>
       </section>
@@ -54,7 +71,7 @@ const structuredData = {
       <section class="about section-wrap" id="about" data-section-label="ABOUT">
         <div class="section-label"><span class="tiny-mark" aria-hidden="true">✳</span> A LITTLE ROOST <span>01</span></div>
         <div class="about__statement"><p><span data-text-line>その日の気分で、</span><span data-text-line>好きなひと皿を。</span><span data-text-line>思い思いに過ごす、</span><span data-text-line>街の小さな止まり木。</span></p></div>
-        <div class="about__lower"><div class="about__bird"><img src="/images/birds/white-bird.png" alt="" width="160" height="160" loading="lazy" /><span>Roost means a place to perch.</span></div><div class="about__description" data-reveal><p>横浜・戸部町の落ち着いた街並みに、<br />小さな「止まり木」があります。</p><p>お好みの具材を組み合わせる蕎麦粉のガレット。<br class="desktop-break" />手作りのスイーツと、コーヒーやワイン。<br />どうぞ、お好きな時間にお立ち寄りください。</p><a class="text-link" href="#food">おいしい時間を見つける <span aria-hidden="true">↗</span></a></div></div>
+        <div class="about__lower"><div class="about__bird"><img src="/images/birds/white-bird.png" alt="" width="160" height="160" loading="lazy" /><span>Roost means a place to perch.</span></div><div class="about__description" data-reveal><p>横浜・戸部町のカフェ、cafe Roost。<br />落ち着いた街並みにある、小さな「止まり木」です。</p><p>お好みの具材を組み合わせる蕎麦粉のガレット。<br class="desktop-break" />手作りのスイーツと、コーヒーやワイン。<br />どうぞ、お好きな時間にお立ち寄りください。</p><a class="text-link" href="#food">おいしい時間を見つける <span aria-hidden="true">↗</span></a></div></div>
       </section>
 
       <section class="menu-section section-wrap" id="food" data-section-label="FOOD">

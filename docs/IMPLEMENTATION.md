@@ -22,6 +22,9 @@
 | --- | --- |
 | `src/pages/index.astro` | ページ本文、店舗情報、営業時間、SEO、ナビゲーション |
 | `src/data/roost.ts` | 元写真の参照、写真の並び、キャプション、リンク、ヒーローの3枚 |
+| `src/data/site.mjs` | 本番URL、サイト名、SEOタイトル、説明文 |
+| `src/data/seo.ts` | 店舗・サイト・ページの構造化データ、第1月曜日の休業日 |
+| `src/pages/robots.txt.ts` / `src/pages/sitemap.xml.ts` | クローラー向けの静的ファイル出力 |
 | `src/components/PhotoStory.astro` | メニュー写真の共通マークアップ |
 | `src/styles/roost.css` | 色・文字・レイアウト・PC/スマートフォンのスタイル |
 | `src/scripts/motion.ts` | GSAP・Lenis、写真切替、メニュー操作、動きを減らす設定 |
@@ -38,7 +41,7 @@
 - 正式メニュー名との対応が未確定な写真には一般的なキャプションを使用。写真の正式名称や現在の提供状況が分かった段階で `src/data/roost.ts` を更新できる。
 - ロゴデータが未提供のため、店名の文字組みを使用。
 - Google Mapsは住所と店名で検索するリンク。埋め込み地図や独自のピン位置は設定していない。
-- 本番ドメインが決まったら `astro.config.mjs` の `site` に設定すると、OGP画像のURLもそのドメインの絶対URLになる。
+- 本番URLは `https://cafe-roots.pages.dev/` に設定。変更する場合は `src/data/site.mjs` を更新する。SEOの変更内容と公開後の手続きは `docs/SEO.md` を参照。
 - 参考サイトはデザインと見せ方の参考。提供された静止写真を使って実装しており、参考サイトの背景動画は使用していない。
 
 ## ローカル起動
