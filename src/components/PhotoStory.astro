@@ -1,0 +1,12 @@
+---
+import { Image } from 'astro:assets';
+import { photo, type MenuPhoto } from '../data/roost';
+interface Props { item: MenuPhoto; }
+const { item } = Astro.props;
+---
+<figure class:list={['photo-story', `photo-story--${item.layout}`]} data-photo-id={item.id}>
+  <div class="photo-story__image" data-reveal-image>
+    <Image src={photo(item.id)} alt={item.alt} widths={[320, 480, 640, 750]} sizes="(max-width: 700px) 90vw, (max-width: 1100px) 50vw, 700px" format="webp" quality={85} loading="lazy" decoding="async" />
+  </div>
+  <figcaption><span>{item.caption}</span>{item.note && <p>{item.note}</p>}</figcaption>
+</figure>
