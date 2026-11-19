@@ -24,7 +24,6 @@
 }
 
 html {
-  scroll-behavior:smooth;
   scroll-padding-top:36px
 }
 
@@ -515,6 +514,12 @@ main {
   font-size:13px;
   line-height:2.2;
   letter-spacing:.03em
+}
+
+.chapter-heading__aside .menu-price {
+  margin-top:12px;
+  font-size:clamp(13px,1.4vw,16px);
+  font-weight:600
 }
 
 .photo-grid {

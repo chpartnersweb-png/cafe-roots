@@ -9,12 +9,12 @@ export type MenuPhoto = { id: string; alt: string; caption: string; note?: strin
 export const food: MenuPhoto[] = [
   { id: '143823', alt: '野菜や具材をのせた蕎麦粉のガレット', caption: 'その日の気分を、ひと皿に。', note: 'お好みの具材を組み合わせて楽しむ、カスタマイズガレット。', layout: 'wide' },
   { id: '143947', alt: 'チーズがとろける自家製バンズのチーズバーガー', caption: 'バンズから、手作り。', note: 'チーズバーガーのバンズも自家製です。', layout: 'offset' },
-  { id: '144035', alt: '具材が見える焼き料理の断面', caption: '手作りの、おいしい断面。', layout: 'small' },
-  { id: '143834', alt: '野菜や料理を盛り合わせたプレート', caption: 'おなかも、気持ちも満たして。', note: 'キッシュは、ホールごとに具材が変わります。', layout: 'large' },
+  { id: '144035', alt: '具材が見えるキッシュの断面', caption: '手作りの、おいしい断面。', note: 'キッシュは、ホールごとに具材が変わります。', layout: 'small' },
+  { id: '143834', alt: '野菜や料理を盛り合わせたプレート', caption: 'おなかも、気持ちも満たして。', layout: 'large' },
   { id: '143949', alt: 'ソーセージと具材を挟んだパン料理', caption: '大きく、ひとくち。', layout: 'half' },
   { id: '143953', alt: 'たっぷりの具材を挟んだパン料理', caption: '今日は、こちらの気分。', layout: 'half-lower' },
-  { id: '143958', alt: 'ソースとライスを盛り付けたひと皿', caption: 'ひと息つく、食事の時間。', layout: 'small' },
-  { id: '144034', alt: '豆の入ったソースとライスのひと皿', caption: 'ゆっくり、お召し上がりください。', layout: 'large' },
+  { id: '143958', alt: 'カレーとライスを盛り付けたひと皿', caption: 'ひと息つく、食事の時間。', note: 'カレーのメニューは週替わりです。', layout: 'small' },
+  { id: '144034', alt: '豆の入ったカレーとライスのひと皿', caption: 'ゆっくり、お召し上がりください。', note: 'カレーのメニューは週替わりです。', layout: 'large' },
 ];
 export const sweets: MenuPhoto[] = [
   { id: '143809', alt: '鳥形の器からソースを添える手作りケーキ', caption: '甘い時間に、ひと工夫。', layout: 'wide' },
