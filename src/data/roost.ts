@@ -13,8 +13,8 @@ export const food: MenuPhoto[] = [
   { id: '143834', alt: '野菜や料理を盛り合わせたプレート', caption: 'おなかも、気持ちも満たして。', layout: 'large' },
   { id: '143949', alt: 'ソーセージと具材を挟んだパン料理', caption: '大きく、ひとくち。', layout: 'half' },
   { id: '143953', alt: 'たっぷりの具材を挟んだパン料理', caption: '今日は、こちらの気分。', layout: 'half-lower' },
-  { id: '143958', alt: 'カレーとライスを盛り付けたひと皿', caption: 'ひと息つく、食事の時間。', note: 'カレーのメニューは週替わりです。', layout: 'small' },
-  { id: '144034', alt: '豆の入ったカレーとライスのひと皿', caption: 'ゆっくり、お召し上がりください。', note: 'カレーのメニューは週替わりです。', layout: 'large' },
+  { id: '143958', alt: 'カレーとライスを盛り付けたひと皿', caption: 'ひと息つく、食事の時間。', note: 'カレーは週替わりメニューです。', layout: 'small' },
+  { id: '144034', alt: '豆の入ったカレーとライスのひと皿', caption: 'ゆっくり、お召し上がりください。', note: 'チリコンカンは週替わりメニューです。', layout: 'large' },
 ];
 export const sweets: MenuPhoto[] = [
   { id: '143809', alt: '鳥形の器からソースを添える手作りケーキ', caption: '甘い時間に、ひと工夫。', layout: 'wide' },
